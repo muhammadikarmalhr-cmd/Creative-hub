@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Creative Hub - Design presentations, social media posts, videos, documents and more with Creative Hub AI. Free to use.">
+  <title>Creative Hub — What will you design today?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== APP SHELL ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="nav container-wide">
+      <button class="home-brand" id="go-home-brand" aria-label="Creative Hub home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#A78BFA"/>
+                <stop offset="1" stop-color="#60A5FA"/>
+              </linearGradient>
+            </defs>
+            <circle cx="16" cy="16" r="12" stroke="url(#logoGrad)" stroke-width="2.4"/>
+            <circle cx="12.5" cy="13" r="4" fill="#A78BFA" fill-opacity="0.92"/>
+            <circle cx="20.2" cy="18.2" r="3.2" fill="#60A5FA" fill-opacity="0.92"/>
+            <circle cx="19.5" cy="10.8" r="1.7" fill="#F2C98A" fill-opacity="0.95"/>
+          </svg>
+        </span>
+        <span class="brand-name">Creative <span class="brand-accent">Hub</span></span>
+      </button>
+
+      <div class="nav-center" id="nav-center">
+        <button class="nav-pill active" data-nav="home" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          Home
+        </button>
+        <button class="nav-pill" data-nav="templates" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg>
+          Templates
+        </button>
+        <button class="nav-pill" data-nav="projects" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          Projects
+        </button>
+        <button class="nav-pill" data-nav="ai" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Creative Hub AI
+        </button>
+      </div>
+
+      <div class="nav-right">
+        <div class="plan-chip" title="You are on the free plan">
+          <span class="plan-dot"></span> Free plan
+        </div>
+        <button class="btn btn-primary btn-sm" id="create-new-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Create a design
+        </button>
+        <div class="avatar-circle" aria-label="Profile" title="Profile">I</div>
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- mobile drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <button class="mobile-drawer-link" data-nav="home" type="button">Home</button>
+      <button class="mobile-drawer-link" data-nav="templates" type="button">Templates</button>
+      <button class="mobile-drawer-link" data-nav="projects" type="button">Projects</button>
+      <button class="mobile-drawer-link" data-nav="ai" type="button">Creative Hub AI</button>
+    </div>
+  </header>
+
+  <!-- ==================== HOME VIEW ==================== -->
+  <main id="home-view" class="view active-view">
+    <!-- Hero -->
+    <section class="hero" id="home-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow glow-a"></span>
+        <span class="glow glow-b"></span>
+        <span class="glow glow-c"></span>
+      </div>
+      <div class="container-wide hero-inner">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Free all-in-one creative platform</p>
+        <h1 class="hero-title">What will you <span class="hero-title-accent">design today?</span></h1>
+        <div class="hero-search">
+          <div class="search-bar">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="text" id="global-search" class="search-input" placeholder="Search your content or Creative Hub templates" aria-label="Search designs and templates">
+            <button class="search-btn" type="button" id="global-search-btn" aria-label="Search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category row (Canva-like icons) -->
+        <div class="category-row" id="category-row">
+          <button class="cat-item" data-create="Presentation" data-size="1280x720" type="button">
+            <span class="cat-icon" style="--c1:#7C6CF4;--c2:#A78BFA;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="rgba(255,255,255,0.22)"/><path d="M7 9h6M7 12h4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="cat-label">Presentation</span>
+          </button>
+          <button class="cat-item" data-create="Social Post" data-size="1080x1080" type="button">
+            <span class="cat-icon" style="--c1:#EC6FAE;--c2:#F59BC2;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="rgba(255,255,255,0.22)"/><circle cx="10" cy="10" r="1.5" fill="#fff"/><path d="M8 16l3-3 2 2 3-3" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </span>
+            <span class="cat-label">Social media</span>
+          </button>
+          <button class="cat-item" data-create="Document" data-size="794x1123" type="button">
+            <span class="cat-icon" style="--c1:#4F8DF5;--c2:#7AB2FF;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h7l4 4v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="rgba(255,255,255,0.22)"/><path d="M8 12h7M8 15h5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </span>
+            <span class="cat-label">Doc</span>
+          </button>
+          <button class="cat-item" data-create="Whiteboard" data-size="1200x800" type="button">
+            <span class="cat-icon" style="--c1:#2FBF8F;--c2:#6DD9B3;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" fill="rgba(255,255,255,0.22)"/><path d="M7 11l3 2 3-4 3 3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="cat-label">Whiteboard</span>
+          </button>
+          <button class="cat-item" data-create="Print" data-size="1748x2480" type="button">
+            <span class="cat-icon" style="--c1:#F0A24A;--c2:#F6C36A;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V5h10v3" fill="rgba(255,255,255,0.22)"/><rect x="4" y="8" width="16" height="8" rx="2" fill="rgba(255,255,255,0.28)"/><path d="M8 14h8v5H8z" fill="rgba(255,255,255,0.9)"/></svg>
+            </span>
+            <span class="cat-label">Print</span>
+          </button>
+          <button class="cat-item" data-create="Video" data-size="1920x1080" type="button">
+            <span class="cat-icon" style="--c1:#F06A88;--c2:#F59AAB;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5" fill="rgba(255,255,255,0.22)"/><path d="M16 10l5-2.5v9L16 14v-4Z" fill="rgba(255,255,255,0.9)"/></svg>
+            </span>
+            <span class="cat-label">Video</span>
+          </button>
+          <button class="cat-item" data-create="Website" data-size="1366x768" type="button">
+            <span class="cat-icon" style="--c1:#4BC4D8;--c2:#7DDCEA;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="rgba(255,255,255,0.22)"/><path d="M4 12h16M12 4c2.5 2.2 4 4.8 4 8s-1.5 5.8-4 8c-2.5-2.2-4-4.8-4-8s1.5-5.8 4-8Z" stroke="#fff" stroke-width="1.3"/></svg>
+            </span>
+            <span class="cat-label">Website</span>
+          </button>
+          <button class="cat-item" data-create="Custom size" data-size="1080x1080" type="button">
+            <span class="cat-icon" style="--c1:#6B7C96;--c2:#93A4BB;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span class="cat-label">Custom size</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent designs / projects strip -->
+    <section class="home-section">
+      <div class="container-wide">
+        <div class="section-row-head">
+          <div>
+            <h2 class="section-title">Recent designs</h2>
+            <p class="section-sub">Your projects are saved here on this device.</p>
+          </div>
+          <button class="link-btn" id="see-all-projects" type="button">See all projects</button>
+        </div>
+        <div class="recent-grid" id="recent-grid">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Templates -->
+    <section class="home-section" id="templates-section">
+      <div class="container-wide">
+        <div class="section-row-head">
+          <div>
+            <h2 class="section-title">Popular templates</h2>
+            <p class="section-sub">Start with a template and make it yours.</p>
+          </div>
+        </div>
+
+        <div class="template-tabs" id="template-tabs">
+          <button class="tab-btn active" data-filter="all" type="button">All</button>
+          <button class="tab-btn" data-filter="presentation" type="button">Presentations</button>
+          <button class="tab-btn" data-filter="social" type="button">Social media</button>
+          <button class="tab-btn" data-filter="doc" type="button">Docs</button>
+          <button class="tab-btn" data-filter="video" type="button">Videos</button>
+          <button class="tab-btn" data-filter="print" type="button">Print</button>
+        </div>
+
+        <div class="tpl-grid" id="tpl-grid">
+          <!-- Presentation -->
+          <button class="tpl-card" data-category="presentation" data-create="Presentation" data-size="1280x720" data-tpl="presentation" type="button">
+            <div class="tpl-thumb tpl-pres">
+              <div class="tpl-pres-inner">
+                <div class="tpl-pres-bar"></div>
+                <div class="tpl-pres-title">Business<br>Strategy</div>
+                <div class="tpl-pres-lines"><span></span><span></span><span></span></div>
+              </div>
+              <span class="tpl-tag">Presentation</span>
+            </div>
+            <div class="tpl-meta"><span class="tpl-name">Business Strategy</span><span class="tpl-dim">1280 × 720</span></div>
+          </button>
+
+          <button class="tpl-card" data-category="social" data-create="Instagram Post" data-size="1080x1080" data-tpl="social-sale" type="button">
+            <div class="tpl-thumb tpl-sale">
+              <div class="tpl-sale-inner">
+                <span class="tpl-sale-kicker">SUMMER SALE</span>
+                <span class="tpl-sale-big">50%<small>OFF</small></span>
+                <span class="tpl-sale-sub">Shop the collection</span>
+              </div>
+              <span class="tpl-tag">Instagram Post</span>
+            </div>
+            <div class="tpl-meta"><span class="tpl-name">Summer Sale Post</span><span class="tpl-dim">1080 × 1080</span></div>
+          </button>
+
+          <button class="tpl-card" data-category="doc" data-create="Resume" data-size="794x1123" data-tpl="resume" type="button">
+            <div class="tpl-thumb tpl-resume">
+              <div class="tpl-resume-page">
+                <div class="tpl-resume-top">
+                  <div class="tpl-resume-photo"></div>
+                  <div><div class="tpl-resume-name">ALEX MORGAN</div><div class="tpl-resume-role">Graphic Designer</div></div>
+                </div>
+                <div class="tpl-resume-body">
+                  <div class="tpl-resume-line" style="width:90%"></div>
+                  <div class="tpl-resume-line" style="width:100%"></div>
+                  <div class="tpl-resume-line" style="width:70%"></div>
+                  <div class="tpl-resume-line" style="width:95%"></div>
+                  <div class="tpl-resume-line" style="width:60%"></div>
+                </div>
+              </div>
+              <span class="tpl-tag">Resume</span>
+            </div>
+            <div class="tpl-meta"><span class="tpl-name">Professional Resume</span><span class="tpl-dim">A4 Document</span></div>
+          </button>
+
+          <button class="tpl-card" data-category="video" data-create="Video" data-size="1920x1080" data-tpl="video" type="button">
+            <div class="tpl-thumb tpl-video">
+              <div class="tpl-video-inner">
+                <div class="tpl-play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5l11 7-11 7V5Z"/></svg></div>
+                <div class="tpl-video-title">Travel Vlog</div>
+                <div class="tpl-video-sub">Your adventure begins</div>
+              </div>
+              <span class="tpl-tag">Video</span>
+            </div>
+            <div class="tpl-meta"><span class="tpl-name">Travel Vlog</span><span class="tpl-dim">1920 × 1080</span></div>
+          </button>
+
+          <button class="tpl-card" data-category="print" data-create="Poster" data-size="1748x2480" data-tpl="poster" type="button">
+            <div class="tpl-thumb tpl-poster">
+              <div class="tpl-poster-inner">
+                <span class="tpl-poster-kicker">LIVE EVENT</span>
+                <span class="tpl-poster-big">MUSIC<br>NIGHT</span>
+                <span class="tpl-poster-sub">Saturday &bull; 8:00 PM</span>
+              </div>
+              <span class="tpl-tag">Poster</span>
+            </div>
+            <div class="tpl-meta"><span class="tpl-name">Event Poster</span><span class="tpl-dim">A3 Print</span></div>
+          </button>
+
+          <button class="tpl-card" data-category="social" data-create="Instagram Story" data-size="1080x1920" data-tpl="story" type="button">
+            <div class="tpl-thumb tpl-story">
+              <div class="tpl-story-inner">
+                <span class="tpl-poster-kicker">NEW ARRIVAL</span>
+                <span class="tpl-story-big">Fresh<br>Style</span>
+                <span class="tpl-poster-sub">Swipe up to explore</span>
+              </div>
+              <span class="tpl-tag">Story</span>
+            </div>
+            <div class="tpl-meta"><span class="tpl-name">Instagram Story</span><span class="tpl-dim">1080 × 1920</span></div>
+          </button>
+
+          <button class="tpl-card" data-category="social" data-create="YouTube Thumbnail" data-size="1280x720" data-tpl="youtube" type="button">
+            <div class="tpl-thumb tpl-yt">
+              <div class="tpl-yt-inner">
+                <span class="tpl-poster-kicker">NEW VIDEO</span>
+                <span class="tpl-yt-big">HOW TO<br>GROW FAST</span>
+                <span class="tpl-poster-sub">5 tips you need to know</span>
+              </div>
+              <span class="tpl-tag">YouTube Thumbnail</span>
+            </div>
+            <div class="tpl-meta"><span class="tpl-name">YouTube Thumbnail</span><span class="tpl-dim">1280 × 720</span></div>
+          </button>
+
+          <button class="tpl-card" data-category="presentation" data-create="Presentation" data-size="1280x720" data-tpl="pitch" type="button">
+            <div class="tpl-thumb tpl-pitch">
+              <div class="tpl-pres-inner">
+                <div class="tpl-pres-bar" style="background:#A78BFA;"></div>
+                <div class="tpl-pres-title" style="color:#2A2250;">Startup<br>Pitch Deck</div>
+                <div class="tpl-pres-lines"><span style="background:#D8D2EE;"></span><span style="background:#D8D2EE;"></span><span style="background:#D8D2EE;"></span></div>
+              </div>
+              <span class="tpl-tag">Presentation</span>
+            </div>
+            <div class="tpl-meta"><span class="tpl-name">Startup Pitch Deck</span><span class="tpl-dim">1280 × 720</span></div>
+          </button>
+        </div>
+        <p class="templates-empty" id="templates-empty">No templates found. Try another category or search.</p>
+      </div>
+    </section>
+
+    <!-- AI promo banner -->
+    <section class="home-section">
+      <div class="container-wide">
+        <div class="ai-banner">
+          <div class="ai-banner-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span>Creative Hub AI</p>
+            <h2 class="ai-banner-title">Your ideas, powered by <span class="text-gradient">AI.</span></h2>
+            <p class="ai-banner-text">Generate images, write copy, and create designs from a simple prompt &mdash; all inside Creative Hub.</p>
+            <button class="btn btn-primary" id="open-ai-banner" type="button">Try Creative Hub AI</button>
+          </div>
+          <div class="ai-banner-visual" aria-hidden="true">
+            <div class="ai-mini-card">
+              <div class="ai-mini-top"><span class="ai-mini-dot"></span>Creative Hub AI</div>
+              <div class="ai-mini-prompt">"Make a poster for a music night"</div>
+              <div class="ai-mini-result">
+                <span class="ai-mini-kicker">LIVE EVENT</span>
+                <span class="ai-mini-big">MUSIC<br>NIGHT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing / Pro note -->
+    <section class="home-section" id="pricing-section">
+      <div class="container-wide">
+        <div class="section-row-head section-row-head-center">
+          <div>
+            <p class="eyebrow eyebrow-center"><span class="eyebrow-dot"></span>Plans</p>
+            <h2 class="section-title section-title-lg">Free now. <span class="text-gradient">Pro coming soon.</span></h2>
+            <p class="section-sub">Everything you need is free right now. Pro features and the mobile app are coming in the future.</p>
+          </div>
+        </div>
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div class="plan-top">
+              <p class="plan-name">Free</p>
+              <p class="plan-price"><span class="plan-amount">$0</span><span class="plan-per">/ forever</span></p>
+              <p class="plan-desc">Perfect for getting started. All core features included.</p>
+            </div>
+            <ul class="plan-list">
+              <li><span class="check">&#10003;</span><span>Presentations, posts, docs, videos, whiteboards</span></li>
+              <li><span class="check">&#10003;</span><span>Thousands of templates</span></li>
+              <li><span class="check">&#10003;</span><span>Photo &amp; basic video editing</span></li>
+              <li><span class="check">&#10003;</span><span>Creative Hub AI (basic)</span></li>
+              <li><span class="check">&#10003;</span><span>Download designs as PNG</span></li>
+            </ul>
+            <button class="btn btn-primary btn-block" id="free-plan-btn" type="button">You're on Free</button>
+          </div>
+          <div class="plan-card plan-card-pro">
+            <span class="plan-badge">Coming soon</span>
+            <div class="plan-top">
+              <p class="plan-name">Pro</p>
+              <p class="plan-price"><span class="plan-amount">Pro</span><span class="plan-per">/ for creators</span></p>
+              <p class="plan-desc">Advanced power for creators, teams, and businesses.</p>
+            </div>
+            <ul class="plan-list">
+              <li><span class="check">&#10003;</span><span>Everything in Free</span></li>
+              <li><span class="check">&#10003;</span><span>Premium templates &amp; assets</span></li>
+              <li><span class="check">&#10003;</span><span>Brand Kit &amp; magic resize</span></li>
+              <li><span class="check">&#10003;</span><span>Background remover &amp; advanced AI</span></li>
+              <li><span class="check">&#10003;</span><span>Team collaboration</span></li>
+              <li><span class="check">&#10003;</span><span>Mobile app access (future)</span></li>
+            </ul>
+            <button class="btn btn-outline-light btn-block" id="notify-pro-btn" type="button">Notify me</button>
+            <p class="plan-note" id="notify-pro-note">We'll let you know when Pro launches.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container-wide footer-inner">
+        <div class="footer-brand">
+          <div class="brand-name">Creative <span class="brand-accent">Hub</span></div>
+          <p class="footer-tag">Design anything. Create everything.</p>
+        </div>
+        <div class="footer-links">
+          <button class="footer-link" data-nav="home" type="button">Home</button>
+          <button class="footer-link" data-nav="templates" type="button">Templates</button>
+          <button class="footer-link" data-nav="projects" type="button">Projects</button>
+          <button class="footer-link" data-nav="ai" type="button">Creative Hub AI</button>
+        </div>
+        <p class="footer-copy">&copy; 2026 Creative Hub. Free to use.</p>
+      </div>
+    </footer>
+  </main>
+  <!-- ==================== PROJECTS VIEW ==================== -->
+  <main id="projects-view" class="view">
+    <section class="page-section">
+      <div class="container-wide">
+        <div class="section-row-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span>Your work</p>
+            <h1 class="page-title">Projects</h1>
+            <p class="section-sub">All your saved designs in one place.</p>
+          </div>
+          <button class="btn btn-primary" id="projects-new-btn" type="button">+ New design</button>
+        </div>
+        <div class="projects-toolbar">
+          <div class="mini-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input type="text" id="project-search" placeholder="Search your projects..." aria-label="Search projects">
+          </div>
+        </div>
+        <div class="projects-grid" id="projects-grid">
+          <!-- filled by JS -->
+        </div>
+        <p class="projects-empty" id="projects-empty">No projects yet. Create your first design!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== AI VIEW ==================== -->
+  <main id="ai-view" class="view">
+    <section class="page-section ai-page">
+      <div class="container-wide ai-page-layout">
+        <div class="ai-page-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Creative Hub AI</p>
+          <h1 class="page-title">What do you want to <span class="text-gradient">create?</span></h1>
+          <p class="section-sub section-sub-lg">Describe your idea and Creative Hub AI will help you create it. Try a prompt below or write your own.</p>
+
+          <div class="ai-suggestions" id="ai-suggestions">
+            <button class="ai-suggestion" data-prompt="Create an Instagram post for a summer sale with bold colors" type="button">
+              <span class="ai-sug-icon" style="--ic:#F472B6;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/></svg></span>
+              <span>Instagram post for a summer sale</span>
+            </button>
+            <button class="ai-suggestion" data-prompt="Create a business presentation about a marketing strategy" type="button">
+              <span class="ai-sug-icon" style="--ic:#A78BFA;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M7 9h6M7 12h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+              <span>Business presentation for marketing</span>
+            </button>
+            <button class="ai-suggestion" data-prompt="Create a YouTube thumbnail for a travel vlog" type="button">
+              <span class="ai-sug-icon" style="--ic:#F87171;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="19" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.5l4 2.5-4 2.5v-5Z" fill="currentColor"/></svg></span>
+              <span>YouTube thumbnail for a travel vlog</span>
+            </button>
+            <button class="ai-suggestion" data-prompt="Create a poster for a live music night event" type="button">
+              <span class="ai-sug-icon" style="--ic:#FBBF24;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 8h8M8 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <span>Poster for a music night event</span>
+            </button>
+            <button class="ai-suggestion" data-prompt="Write a professional resume for a graphic designer" type="button">
+              <span class="ai-sug-icon" style="--ic:#60A5FA;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+              <span>Professional resume for a designer</span>
+            </button>
+            <button class="ai-suggestion" data-prompt="Create a logo for a coffee brand called Morning Brew" type="button">
+              <span class="ai-sug-icon" style="--ic:#34D399;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.9 5.9 6.1.9-4.5 4.3 1.1 6.4-5.6-3.1-5.6 3.1 1.1-6.4L3 9.8l6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <span>Logo for a coffee brand</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ai-chat-panel">
+          <div class="ai-chat-top">
+            <div class="ai-chat-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z" fill="#C4B5FD"/></svg>
+              Creative Hub AI
+            </div>
+            <span class="ai-status"><span class="status-dot"></span>Ready</span>
+          </div>
+          <div class="ai-chat-messages" id="ai-chat-messages">
+            <div class="ai-msg bot">
+              <div class="ai-msg-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z" fill="#A78BFA"/></svg> Creative Hub AI</div>
+              <p>Hi! I&rsquo;m Creative Hub AI. Tell me what you want to design &mdash; a post, presentation, poster, logo, anything &mdash; and I&rsquo;ll create it for you.</p>
+            </div>
+          </div>
+          <div class="ai-chat-input-wrap">
+            <input type="text" id="ai-input" class="ai-chat-input" placeholder="Describe what you want to create..." aria-label="Describe what you want to create">
+            <button class="ai-send-btn" id="ai-send-btn" type="button" aria-label="Send">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== EDITOR VIEW ==================== -->
+  <main id="editor-view" class="view">
+    <div class="editor-shell">
+      <!-- Editor top bar -->
+      <div class="editor-topbar">
+        <div class="editor-topbar-left">
+          <button class="editor-back-btn" id="editor-back" type="button" aria-label="Back to home">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Home</span>
+          </button>
+          <div class="editor-title-wrap">
+            <input type="text" class="editor-title-input" id="editor-title" value="Untitled design" aria-label="Design name">
+          </div>
+          <span class="save-indicator" id="save-indicator">All changes saved</span>
+        </div>
+        <div class="editor-topbar-right">
+          <button class="btn btn-ghost-dark btn-sm" id="editor-resize-btn" type="button">Resize</button>
+          <button class="btn btn-ghost-dark btn-sm" id="editor-preview-btn" type="button">Preview</button>
+          <button class="btn btn-primary btn-sm" id="editor-download-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Download
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-body">
+        <!-- Left tool sidebar -->
+        <aside class="editor-side" id="editor-side">
+          <button class="side-tool active" data-panel="templates" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>Templates</span>
+          </button>
+          <button class="side-tool" data-panel="elements" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="4.5" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>Elements</span>
+          </button>
+          <button class="side-tool" data-panel="text" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6h14M9 6v12m6-12v12M7 18h4m2 0h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Text</span>
+          </button>
+          <button class="side-tool" data-panel="uploads" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Uploads</span>
+          </button>
+          <button class="side-tool" data-panel="photos" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16l4.5-4.5 3 3L16 10l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>Photos</span>
+          </button>
+          <button class="side-tool side-tool-ai" data-panel="ai" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18.5 15l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z" fill="currentColor" fill-opacity=".75"/></svg>
+            <span>AI</span>
+          </button>
+          <button class="side-tool" data-panel="projects" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>Projects</span>
+          </button>
+        </aside>
+
+        <!-- Panel drawer -->
+        <div class="editor-drawer" id="editor-drawer">
+          <div class="drawer-head">
+            <h3 class="drawer-title" id="drawer-title">Templates</h3>
+            <button class="drawer-close" id="drawer-close" type="button" aria-label="Close panel">&times;</button>
+          </div>
+          <div class="drawer-body" id="drawer-body">
+            <!-- filled by JS -->
+          </div>
+        </div>
+
+        <!-- Canvas area -->
+        <div class="editor-main">
+          <div class="editor-context-bar" id="editor-context-bar">
+            <div class="context-left">
+              <span class="context-label">Position</span>
+              <button class="ctx-btn" id="ctx-forward" type="button" title="Bring forward">Forward</button>
+              <button class="ctx-btn" id="ctx-backward" type="button" title="Send backward">Backward</button>
+            </div>
+            <div class="context-right">
+              <button class="ctx-btn" id="ctx-duplicate" type="button" title="Duplicate">Duplicate</button>
+              <button class="ctx-btn danger" id="ctx-delete" type="button" title="Delete">Delete</button>
+            </div>
+          </div>
+          <div class="canvas-stage" id="canvas-stage">
+            <div class="canvas-wrap" id="canvas-wrap">
+              <div class="design-canvas" id="design-canvas">
+                <!-- elements rendered by JS -->
+              </div>
+            </div>
+          </div>
+          <div class="editor-bottom-bar">
+            <div class="zoom-controls">
+              <button class="ctx-btn" id="zoom-out" type="button" aria-label="Zoom out">-</button>
+              <span class="zoom-label" id="zoom-label">100%</span>
+              <button class="ctx-btn" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+              <button class="ctx-btn" id="zoom-fit" type="button">Fit</button>
+            </div>
+            <div class="page-indicator">Page 1 of 1</div>
+          </div>
+        </div>
+
+        <!-- Right properties panel -->
+        <aside class="editor-props" id="editor-props">
+          <div class="props-section">
+            <p class="props-title">Design</p>
+            <p class="props-label">Background color</p>
+            <div class="color-row" id="bg-color-row">
+              <button class="color-swatch" data-bg="#FFFFFF" style="background:#FFFFFF;" aria-label="White"></button>
+              <button class="color-swatch" data-bg="#F5F0E8" style="background:#F5F0E8;" aria-label="Cream"></button>
+              <button class="color-swatch" data-bg="#1E2A45" style="background:#1E2A45;" aria-label="Navy"></button>
+              <button class="color-swatch" data-bg="#7C5CFC" style="background:#7C5CFC;" aria-label="Purple"></button>
+              <button class="color-swatch" data-bg="#F27C8E" style="background:#F27C8E;" aria-label="Pink"></button>
+              <button class="color-swatch" data-bg="#5BA4F5" style="background:#5BA4F5;" aria-label="Blue"></button>
+              <label class="color-picker-label" title="Custom color">
+                <input type="color" id="bg-color-picker" value="#ffffff" aria-label="Custom background color">
+                <span class="color-picker-icon">+</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="props-section" id="text-props">
+            <p class="props-label">Text</p>
+            <input type="text" class="prop-input" id="prop-text" placeholder="Edit selected text..." aria-label="Edit text">
+            <div class="prop-row">
+              <select class="prop-select" id="prop-font" aria-label="Font">
+                <option value="'DM Sans', sans-serif">DM Sans</option>
+                <option value="'Playfair Display', serif">Playfair Display</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="Arial, sans-serif">Arial</option>
+              </select>
+              <input type="number" class="prop-input prop-input-sm" id="prop-size" min="10" max="160" value="36" aria-label="Font size">
+            </div>
+            <div class="prop-row">
+              <label class="prop-color-label">Color
+                <input type="color" id="prop-color" value="#1f2a3d" class="prop-color-input">
+              </label>
+              <button class="ctx-btn" id="prop-bold" type="button" style="font-weight:800;">B</button>
+            </div>
+          </div>
+
+          <div class="props-section">
+            <p class="props-label">Quick add</p>
+            <div class="quick-add-grid">
+              <button class="quick-add-btn" id="quick-add-heading" type="button">Add heading</button>
+              <button class="quick-add-btn" id="quick-add-subheading" type="button">Add subheading</button>
+              <button class="quick-add-btn" id="quick-add-body" type="button">Add body text</button>
+              <button class="quick-add-btn" id="quick-add-rect" type="button">Add shape</button>
+            </div>
+          </div>
+
+          <div class="props-section props-section-ai">
+            <div class="props-ai-head">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z" fill="#C4B5FD"/></svg>
+              AI quick action
+            </div>
+            <p class="props-ai-text">Generate a headline or idea for this design.</p>
+            <button class="quick-add-btn quick-add-btn-ai" id="ai-generate-headline" type="button">Generate headline</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
